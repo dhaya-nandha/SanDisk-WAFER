@@ -3,6 +3,7 @@ SanDisk Wafer Defect Detection System - FastAPI Backend
 Main application file with all API endpoints
 """
 
+import numpy as np
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -12,7 +13,9 @@ import os
 from datetime import datetime
 
 # Import utility modules (will be created)
-from app.preprocessing import preprocess_image
+import sys
+sys.path.insert(0, os.path.dirname(__file__))
+from inference import preprocess_wafer
 from app.model_inference import predict_defect, load_model
 from app.metrics import calculate_business_metrics
 
@@ -103,9 +106,18 @@ async def predict_wafer_defect(file: UploadFile = File(...)):
         # Read image file
         image_bytes = await file.read()
         
-        # Preprocess image
-        preprocessed_image = preprocess_image(image_bytes)
-        
+        # Convert to numpy array
+        from PIL import Image
+        import io
+        image_pil = Image.open(io.BytesIO(image_bytes))
+        image_array = np.array(image_pil)
+
+        # Preprocess using team's function (returns tensor)
+        preprocessed_tensor = preprocess_wafer(image_array)
+
+        # Convert to numpy for model_inference
+        preprocessed_image = preprocessed_tensor.cpu().numpy()
+
         # Get prediction
         result = predict_defect(preprocessed_image, MODEL)
         
@@ -140,7 +152,15 @@ async def predict_batch(files: List[UploadFile] = File(...)):
     for file in files:
         try:
             image_bytes = await file.read()
-            preprocessed_image = preprocess_image(image_bytes)
+
+            # Convert to numpy array
+            image_pil = Image.open(io.BytesIO(image_bytes))
+            image_array = np.array(image_pil)
+
+            # Preprocess using team's function
+            preprocessed_tensor = preprocess_wafer(image_array)
+            preprocessed_image = preprocessed_tensor.cpu().numpy()
+
             result = predict_defect(preprocessed_image, MODEL)
             
             result["filename"] = file.filename

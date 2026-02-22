@@ -1,0 +1,56 @@
+{
+  "report_date": "2026-02-19 10:52:51",
+  "company": "SanDisk Corporation",
+  "project": "AI-Powered Wafer Defect Detection",
+  "production_metrics": {
+    "annual_wafer_production": 480000,
+    "monthly_wafer_production": 40000,
+    "defect_rate": "3.0%"
+  },
+  "current_state": {
+    "method": "Manual Visual Inspection",
+    "annual_labor_cost": "$9,000,000",
+    "inspection_hours_per_year": "120,000",
+    "error_rate": "5.0%",
+    "missed_defects_per_year": "720",
+    "cost_of_missed_defects": "$3,600,000",
+    "total_annual_cost": "$12,600,000"
+  },
+  "proposed_solution": {
+    "method": "AI-Powered Detection (ResNet50 CNN)",
+    "model_accuracy": "85.0%",
+    "inspection_time_per_wafer": "5.0 seconds",
+    "human_review_rate": "10.0%",
+    "initial_investment": "$50,000",
+    "annual_compute_cost": "$4,800",
+    "annual_maintenance": "$20,000",
+    "annual_review_cost": "$300,000",
+    "total_annual_cost": "$11,124,800"
+  },
+  "financial_impact": {
+    "annual_savings": "$1,475,200",
+    "payback_period": "0.4 months",
+    "roi_year_1": "2850.4%",
+    "roi_year_3": "8751.2%",
+    "time_savings": "119,336 hours/year (99.4%)",
+    "quality_improvement": "-200.0% fewer missed defects"
+  },
+  "three_year_projection": {
+    "year_1": {
+      "revenue": "$1,475,200",
+      "costs": "$50,000",
+      "net": "$1,425,200"
+    },
+    "year_2": {
+      "revenue": "$1,475,200",
+      "costs": "$11,124,800",
+      "net": "$1,475,200"
+    },
+    "year_3": {
+      "revenue": "$1,475,200",
+      "costs": "$11,124,800",
+      "net": "$1,475,200"
+    },
+    "three_year_total": "$4,375,600"
+  }
+}

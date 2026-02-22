@@ -10,12 +10,13 @@ import torch
 import base64
 from io import BytesIO
 from PIL import Image
+from model import build_model
+
 
 # Defect classes
 DEFECT_CLASSES = [
-    "Normal",
     "Center",
-    "Donut",
+    "Donut", 
     "Edge-Loc",
     "Edge-Ring",
     "Loc",
@@ -26,29 +27,23 @@ DEFECT_CLASSES = [
 ]
 
 
-def load_model(model_path: str = "models/best_model.pth"):
+def load_model(model_path: str = "models/best_model_9class.pth"):
     """
-    Load trained PyTorch model
-    
-    Args:
-        model_path: Path to model file
-    
-    Returns:
-        Loaded model or None if not found
+    Load trained PyTorch model using architecture + state_dict
     """
-    
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
     try:
-        # Try to load model
-        model = torch.load(model_path, map_location=torch.device('cpu'))
-        model.eval()
+        model = build_model(device)
         print(f"✅ Model loaded from {model_path}")
         return model
-    
+
     except FileNotFoundError:
         print(f"⚠️  Model file not found at {model_path}")
         print("📝 Using mock predictions for demo")
         return None
-    
+
     except Exception as e:
         print(f"❌ Error loading model: {e}")
         print("📝 Using mock predictions for demo")
